@@ -1,54 +1,63 @@
+"use client"
+
+import * as React from "react"
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
-export function FrontTabsLine() {
-  return (
-    <div className="flex flex-col space-y-6 p-6">
-      <h1 className="text-3xl font-bold">Front Page</h1>
+import { Card, CardContent } from "@/components/ui/card"
 
-      <Tabs defaultValue="popular" className="w-full">
-        <TabsList variant="line">
-          <TabsTrigger value="popular">Most Popular</TabsTrigger>
-          <TabsTrigger value="latest">Latest</TabsTrigger>
-          <TabsTrigger value="recent">Recently Visited</TabsTrigger>
-          <TabsTrigger value="user">Editors Choice</TabsTrigger>
-        </TabsList>
+const sections = [
+  {
+    value: "popular",
+    label: "Most Popular",
+    title: "Popular News",
+  },
+  {
+    value: "latest",
+    label: "Latest",
+    title: "Latest News",
+  },
+  {
+    value: "recent",
+    label: "Recently Visited",
+    title: "Recently Visited",
+  },
+  {
+    value: "editors",
+    label: "Editors Choice",
+    title: "Editors Choice",
+  },
+]
 
-        <TabsContent value="popular">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-lg border p-4">
-              <h2 className="font-bold">Popular News</h2>
-              <p>Check the most popular news.</p>
-            </div>
-          </div>
-        </TabsContent>
+// SHOW
+// News Article Model
+// - author
+// - title
+// - text
 
-        <TabsContent value="latest">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-lg border p-4">
-              <h2 className="font-bold">Latest</h2>
-              <p>Latest</p>
-            </div>
-          </div>
-        </TabsContent>
+// result await article
 
-        <TabsContent value="recent">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-lg border p-4">
-              <h2 className="font-bold">Recent</h2>
-              <p>Recent</p>
-            </div>
-          </div>
-        </TabsContent>
+// News Feed w/ loading & error
+// if loading return loading
+// if error return error
+// if no articles return no articles availebe
 
-        <TabsContent value="user">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-lg border p-4">
-              <h2 className="font-bold">Editors Choice</h2>
-              <p>Editors Choice.</p>
-            </div>
-          </div>
-        </TabsContent>
-      </Tabs>
-    </div>
-  )
-}
+// return
+// articles where mapped and the Card has a key (article.id)
+// - get the article image, title, text, author, published date redirect article when click
+
+// make a FrontTabsLine function that uses react to have activeTab, setActiveTab where react useState ("latest")
+// also get a articles, setArticles react.useState<NewsArticle[]>([])
+// get some loading and setloading where useState is true
+// get error and setError going using useState("")
+
+// make a arrow function to get react to useEffect to async function fetchNews with a const response await fetch technology news for example from the API
+// if response isnt ok throw error could not load news
+// const data lad where setArticles will have data.news or sum
+
+// set error
+// set loading false
+
+// make a tabs and Tablists, Tabstriggers that get the different key and value of sections.value and label
+
+// loading / coming soon
