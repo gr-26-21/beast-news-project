@@ -2,6 +2,7 @@ import { Geist_Mono, Nunito_Sans, Noto_Sans } from "next/font/google"
 import Script from "next/script"
 
 import "./globals.css"
+import { CookieNotice } from "@/components/cookie-notice"
 import { cn } from "@/lib/utils";
 
 const notoSansHeading = Noto_Sans({subsets:['latin'],variable:'--font-heading'});
@@ -26,7 +27,7 @@ export default function RootLayout({
     >
       <body>
         <Script src="/theme.js" strategy="beforeInteractive" />
-        {children}
+        <CookieNotice>{children}</CookieNotice>
       </body>
     </html>
   )
