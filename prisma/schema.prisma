@@ -18,6 +18,10 @@ model User {
   email         String
   emailVerified Boolean   @default(false)
   image         String?
+  role          String?
+  banned        Boolean? @default(false)
+  banReason     String?
+  banExpires    DateTime?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
@@ -35,6 +39,7 @@ model Session {
   updatedAt DateTime @updatedAt
   ipAddress String?
   userAgent String?
+  impersonatedBy String?
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -73,4 +78,17 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+model Article {
+  id          String    @id @default(cuid())
+  headline    String
+  summary     String
+  content     String
+  category    String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  publishedAt DateTime?
+
+  @@index([publishedAt])
 }

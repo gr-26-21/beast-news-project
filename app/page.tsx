@@ -1,19 +1,39 @@
-import { Button } from "@/components/ui/button"
+import Link from "next/link";
+import { connection } from "next/server";
+import prisma from "@/lib/prisma";
 
-export default function Page() {
+export default async function Page() {
+  await connection();
+  const articles = await prisma.article.findMany({
+    where: { publishedAt: { not: null } },
+    orderBy: { publishedAt: "desc" },
+  });
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
-  )
+    <main className="mx-auto max-w-3xl px-5 py-10">
+      <header className="flex flex-wrap items-baseline justify-between gap-4 border-b pb-5">
+        <h1 className="text-4xl font-semibold">Beast News</h1>
+        <Link href="/editorial" className="text-sm underline">
+          Editorial desk
+        </Link>
+      </header>
+      <section className="grid gap-5 pt-6">
+        <h2 className="text-2xl font-semibold">Latest news</h2>
+        {articles.length === 0 && <p>No articles have been published yet.</p>}
+        {articles.map((article) => (
+          <article key={article.id} className="grid gap-2 border-b pb-5">
+            <p className="text-sm text-muted-foreground">{article.category}</p>
+            <h3 className="text-xl font-semibold">{article.headline}</h3>
+            <p>{article.summary}</p>
+            <details className="grid gap-2">
+              <summary className="cursor-pointer underline">
+                Read article
+              </summary>
+              <p className="mt-2 whitespace-pre-wrap">{article.content}</p>
+            </details>
+          </article>
+        ))}
+      </section>
+    </main>
+  );
 }
