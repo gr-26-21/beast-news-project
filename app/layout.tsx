@@ -1,7 +1,7 @@
-import { Geist, Geist_Mono, Nunito_Sans, Noto_Sans } from "next/font/google"
+import { Geist_Mono, Nunito_Sans, Noto_Sans } from "next/font/google"
+import Script from "next/script"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
 
 const notoSansHeading = Noto_Sans({subsets:['latin'],variable:'--font-heading'});
@@ -25,7 +25,8 @@ export default function RootLayout({
       className={cn("antialiased", fontMono.variable, "font-sans", nunitoSans.variable, notoSansHeading.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <Script src="/theme.js" strategy="beforeInteractive" />
+        {children}
       </body>
     </html>
   )
