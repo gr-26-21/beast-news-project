@@ -22,7 +22,7 @@ export default async function PopularPage() {
 
       {articles.map((article) => (
         <div key={article.id}>
-          <h2>{article.title}</h2>
+          <h2>{article.headline}</h2>
           <p>{article._count.views} views</p>
         </div>
       ))}
