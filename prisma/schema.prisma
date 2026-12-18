@@ -13,15 +13,17 @@ datasource db {
 }
 
 model Article {
-  id            String    @id @default(cuid())
-  headline      String
-  summary       String
-  content       String
-  imageUrl      String?
-  editorsChoice Boolean   @default(false)
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  publishedAt   DateTime? // null = draft, set = published
+  id              String    @id @default(cuid())
+  headline        String
+  summary         String
+  content         String
+  imageUrl        String? // cover image; images inside the article go in the Markdown
+  imageAlt        String?
+  editorsChoice   Boolean   @default(false)
+  subscribersOnly Boolean   @default(false) // true = only users with an active subscription can read all of it
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  publishedAt     DateTime? // null = draft, set = published
 
   authorId String
   author   User   @relation(fields: [authorId], references: [id])
@@ -31,8 +33,8 @@ model Article {
   @@index([publishedAt])
 }
 
-model ArticleView { 
-  id String @id @default(cuid())
+model ArticleView {
+  id        String   @id @default(cuid())
   articleId String // whih article was vieiewed
   visitorId String // which visitor viewed it
   createdAt DateTime @default(now()) // when did they view it
@@ -41,6 +43,7 @@ model ArticleView {
 
   @@unique([articleId, visitorId]) // Reject the duplicate combination
 }
+
 model User {
   id            String    @id
   name          String
