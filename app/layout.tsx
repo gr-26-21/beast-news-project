@@ -1,5 +1,7 @@
-import { Geist, Geist_Mono, Nunito_Sans, Noto_Sans } from "next/font/google"
+import { Geist_Mono, Nunito_Sans, Noto_Sans } from "next/font/google"
 
+import TrafficBanner from "@/components/traffic-banner"
+import MainNavbar from "@/components/main-navbar"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
