@@ -5,16 +5,14 @@ import MainNavbar from "@/components/main-navbar"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
+import TrafficBanner from "@/components/traffic-banner"
 
 const notoSansHeading = Noto_Sans({
   subsets: ["latin"],
   variable: "--font-heading",
 })
 
-const nunitoSans = Nunito_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-})
+const nunitoSans = Nunito_Sans({ subsets: ["latin"], variable: "--font-sans" })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -27,18 +25,19 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={cn(
-          "antialiased",
-          fontMono.variable,
-          "font-sans",
-          nunitoSans.variable,
-          notoSansHeading.variable
-        )}
-      >
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn(
+        "antialiased",
+        fontMono.variable,
+        "font-sans",
+        nunitoSans.variable,
+        notoSansHeading.variable
+      )}
+    >
+      <body>
         <ThemeProvider>
-          <MainNavbar />
           <TrafficBanner />
           {children}
         </ThemeProvider>
