@@ -21,7 +21,7 @@ type TrafficEvent = Deviation & {
   category: string
 }
 
-// Define types for traffic accidents and structure of the response from Trafikverket's API
+// Define types for traffic accidents and structure of the response from Trafikverket's API.
 type ApiResponse = {
   RESPONSE?: {
     RESULT?: {
