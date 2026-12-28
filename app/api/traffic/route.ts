@@ -1,11 +1,10 @@
-
-    // TODO: GEOLOCATION
-    // 1. Get the user's location (latitude and longitude).
-    // 2. Put the cordinates in Trafikverkets WITHIN filter.
-    // 3. User should only need to grant location permission once, share same location for both APIs
-    //
-    // TODO: FALLBACK LOCATION
-    // If user doesnt want to share location, give em a menu with a default value of stockholm? Use the selected citys cordinatates isntead of GPS coordinates.
+// TODO: GEOLOCATION
+// 1. Get the user's location (latitude and longitude).
+// 2. Put the cordinates in Trafikverkets WITHIN filter.
+// 3. User should only need to grant location permission once, share same location for both APIs
+//
+// TODO: FALLBACK LOCATION
+// If user doesnt want to share location, give em a menu with a default value of stockholm? Use the selected citys cordinatates isntead of GPS coordinates.
 
 import { NextResponse } from "next/server"
 
@@ -23,7 +22,7 @@ export async function GET() {
     )
   }
 
-    const query = `
+  const query = `
 <REQUEST>
 <LOGIN authenticationkey="${apiKey}" />
 
@@ -64,63 +63,68 @@ orderby="ModifiedTime desc">
 </REQUEST>
 `
 
-try {
-
-const response = await fetch(API_URL, {
-    method: "POST",
-    headers: {
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
         "Content-Type": "text/xml; charset=utf-8",
         Accept: "application/json",
-    },
-    body: query,
-    cache: "no-store",
-})
-const data = await response.text();
+      },
+      body: query,
+      cache: "no-store",
+    })
+    const data = await response.text()
 
-if (!response.ok) {
-    return NextResponse.json(
+    if (!response.ok) {
+      return NextResponse.json(
         {
-            error: "Trafikverket API error",
-            status: response.status,
-            details: data,
+          error: "Trafikverket API error",
+          status: response.status,
+          details: data,
         },
         { status: response.status }
-    ); 
-} 
+      )
+    }
 
-let json;
+    let json
 
-try { json = JSON.parse(data);
+    try {
+      json = JSON.parse(data)
+    } catch {
+      return NextResponse.json(
+        {
+          error: "Trafikverket returned invalid JSON",
+          details: data.slice(0, 1000),
+        },
+        { status: 502 }
+      )
+    }
 
-} catch { return NextResponse.json(
-    { error: "Trafikverket returned invalid JSON",
-        details: data.slice(0, 1000),
-    },
-    { status: 502 }
-)
-}
+    const apiError = json.RESPONSE?.RESULT?.[0]?.ERROR
 
-const apiError = json.RESPONSE?.RESULT?.[0]?.ERROR
+    if (apiError) {
+      return NextResponse.json(
+        {
+          error: "Trafikverket frågefel",
+          details: apiError,
+        },
+        { status: 502 }
+      )
+    }
 
-if (apiError) {
-    return NextResponse.json({
-        error: "Trafikverket frågefel",
-        details: apiError, 
-    }, { status: 502 })
-}
-
-return NextResponse.json(json, {headers: {
-    "Cache-Control": "no-store",
-},
-})
-} catch (error) {
+    return NextResponse.json(json, {
+      headers: {
+        "Cache-Control": "no-store",
+      },
+    })
+  } catch (error) {
     console.error("Trafikverket API:", error)
 
     return NextResponse.json(
-        {
-            error: "Couldnt get traffic data.",
-        },
-    { status: 500}
-)
-}
+      {
+        error: "Couldnt get traffic data.",
+      },
+      { status: 500 }
+    )
+  }
 }
