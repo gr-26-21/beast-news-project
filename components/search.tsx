@@ -1,12 +1,49 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const Search = () => {
   // Store what the user types into the search Field
-  const [search, setSearch] = useState("");
+
+  const suggestions = [
+    "Car chase gone air-borne",
+    "New oak wood influence the stock market",
+    "Breaking Chews",
+    "Bear gone Bearserk",
+  ];
+  const [search, setSearch] = useState(""); // Store what user types
+  const [placeholder, setPlaceholder] = useState(""); // Stores currently visible placeholder text
+  const [wordIndex, setWordIndex] = useState(0); // Track which suggestion we're displaying
+  const [deleting, setDeleting] = useState(false); // Tells us wheter we're typing or deleting
 
   // TODO: Add animated placeholder that cycles through suggestions
+
+  useEffect(() => {
+    const currentWord = suggestions[wordIndex];
+
+    const timeout = setTimeout(
+      () => {
+        if (!deleting) {
+          setPlaceholder(currentWord.substring(0, placeholder.length + 1));
+
+          if (placeholder.length + 1 === currentWord.length) {
+            setDeleting(true);
+          }
+        } else {
+          setPlaceholder(currentWord.substring(0, placeholder.length - 1));
+
+          if (placeholder.length === 1) {
+            setDeleting(false);
+            setWordIndex((prev) => (prev + 1) % suggestions.length);
+          }
+        }
+      },
+      deleting ? 100 : placeholder.length === currentWord.length ? 2000 : 180
+    );
+
+    return () => clearTimeout(timeout);
+  }, [placeholder, deleting, wordIndex]);
+
   // TODO: Add a dropdown that opens when search field is focused.
   // TODO: Add a dark overlay behind the dropdown
   // TODO: Close dropdown when clicking outside or pressing Escape
@@ -30,7 +67,7 @@ const Search = () => {
         type="search"
         value={search}
         onChange={(event) => setSearch(event.target.value)}
-        placeholder="Search..."
+        placeholder={`Search ${placeholder}...`}
         className="w-full rounded-full border border-gray-200 px-5 py-3 text-sm transition outline-none focus:border-gray-400"
       />
     </div>
@@ -38,12 +75,3 @@ const Search = () => {
 };
 
 export default Search;
-
-// 1. Basic search input and state.
-// 2. Animated placeholder.
-// 3. Dropdown visibility and styling.
-// 4. Dark background overlay.
-// 5. Recent searches.
-// 6. Trending suggestions.
-// 7. Recent articles and authors.
-// 8. Actual Prisma search functionality
