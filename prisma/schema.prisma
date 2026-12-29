@@ -41,7 +41,8 @@ model ArticleView {
 
   article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
 
-  @@unique([articleId, visitorId]) // Reject the duplicate combination
+  // Reject the duplicate combination
+  @@unique([articleId, visitorId])
 }
 
 model User {
@@ -57,6 +58,11 @@ model User {
 
   articles Article[]
 
+  role       String?
+  banned     Boolean?  @default(false)
+  banReason  String?
+  banExpires DateTime?
+
   @@unique([email])
   @@map("user")
 }
@@ -71,6 +77,8 @@ model Session {
   userAgent String?
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  impersonatedBy String?
 
   @@unique([token])
   @@index([userId])
