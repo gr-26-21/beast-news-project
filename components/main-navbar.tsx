@@ -17,9 +17,9 @@ export default async function MainNavbar() {
 
         <div className="flex items-center gap-6 text-sm font-medium">
           <Link href="/">Home</Link>
-          <Link href="/nyheter">News</Link>
+          <Link href="/news">News</Link>
           <Link href="/sport">Sports</Link>
-          <Link href="/ekonomi">Economy</Link>
+          <Link href="/economy">Economy</Link>
           {session ? (
             <SignOutButton />
           ) : (
