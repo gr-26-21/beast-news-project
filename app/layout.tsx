@@ -1,10 +1,11 @@
 import { Geist_Mono, Nunito_Sans, Noto_Sans } from "next/font/google";
 
-// import TrafficBanner from "@/components/traffic-banner"
 import MainNavbar from "@/components/main-navbar";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { cn } from "@/lib/utils";
+import MainFooter from "@/components/mainFooter";
+import TrafficBanner from "@/components/traffic-banner";
 
 const notoSansHeading = Noto_Sans({
   subsets: ["latin"],
@@ -39,9 +40,10 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <MainNavbar />
-          {/* <TrafficBanner /> */}
+          <TrafficBanner />
           {children}
         </ThemeProvider>
+        <MainFooter />
       </body>
     </html>
   );
