@@ -39,15 +39,13 @@ function getCategory(event: Deviation) {
   const text =
     `${event.MessageType ?? ""} ${event.MessageCode ?? ""} ${event.Message ?? ""}`.toLowerCase();
 
-  if (text.includes("olycka") || text.includes("trafikolycka"))
-    return "Accident";
-  if (text.includes("vägarbete")) return "Roadworks";
-  if (text.includes("köbildning") || text.includes("kö"))
-    return "Traffic queue";
-  if (text.includes("hinder")) return "Road obstruction";
-  if (text.includes("fordonshaveri")) return "Vehicle breakdown";
+  if (text.includes("olycka") || text.includes("trafikolycka")) return "Olycka";
+  if (text.includes("vägarbete")) return "Vägarbete";
+  if (text.includes("köbildning") || text.includes("kö")) return "Trafik kö";
+  if (text.includes("hinder")) return "Hinder i trafiken";
+  if (text.includes("fordonshaveri")) return "Fordonshaveri";
 
-  return "Traffic disruption";
+  return "Trafik Störning";
 }
 
 // Function to prioritise traffic events depending on category and seriousness so more important events show first
@@ -57,11 +55,11 @@ function getCategory(event: Deviation) {
 
 function getPriority(event: TrafficEvent) {
   const categoryPriority =
-    event.category === "Accident"
+    event.category === "Olycka"
       ? 100
-      : event.category === "Traffic disruption"
+      : event.category === "Trafik Störning"
         ? 50
-        : event.category === "Roadworks"
+        : event.category === "Vägarbete"
           ? 30
           : 20;
 
@@ -117,13 +115,15 @@ export default function TrafficBanner() {
           (situation.Deviation ?? [])
             .filter(
               (deviation) =>
-                isActive(deviation) && Boolean(deviation.Message?.trim())
+                isActive(deviation) &&
+                Boolean(deviation.Message?.trim()) &&
+                getCategory(deviation) === "Olycka"
             )
             .map((deviation) => ({
               ...deviation,
               id:
                 situation.Id ??
-                `deviation.RoadNumber??"unknown"-{deviation.StartTime ?? "unknown"}`,
+                `${deviation.RoadNumber ?? "unknown"}-${deviation.StartTime ?? "unknown"}`,
 
               category: getCategory(deviation),
             }))
@@ -186,7 +186,7 @@ export default function TrafficBanner() {
           </span>
 
           <h2 className="text-sm font-extrabold tracking-widest text-foreground">
-            TRAFFIC RIGHT NOW
+            Trafik just nu
           </h2>
         </div>
 
@@ -214,7 +214,7 @@ export default function TrafficBanner() {
             {/* DIspaly road number if availeble, otherwise the road name. If neither exists, display "Traffic Incident" */}
 
             <h3 className="text-2xl font-extrabold text-foreground">
-              {event.RoadNumber || event.RoadName || "Traffic incident"}
+              {event.RoadNumber || event.RoadName || "Trafik Händelse"}
             </h3>
 
             {/* Display event Message */}
@@ -234,8 +234,8 @@ export default function TrafficBanner() {
 
           {/*  */}
           <div className="shrink-0 text-sm text-muted-foreground">
-            <p className="font-semibold">Source: Trafikverket</p>
-            <p>Automatically updated every minute</p>
+            <p className="font-semibold">Källa: Trafikverket</p>
+            <p>Automatiskt uppdaterad varje minut</p>
           </div>
         </div>
       </div>
