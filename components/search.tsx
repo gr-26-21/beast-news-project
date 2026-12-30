@@ -38,6 +38,7 @@ const Search = () => {
         value={search}
         onChange={(event) => setSearch(event.target.value)}
         onFocus={() => setIsOpen(true)}
+        // TODO: Add onBlur to make it easier to "leave" the search bar
         placeholder={`Search ${placeholder}...`}
         className="w-full rounded-full border border-gray-200 px-5 py-3 text-sm transition outline-none focus:border-gray-400"
       />
